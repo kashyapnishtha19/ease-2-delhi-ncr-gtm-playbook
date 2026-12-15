@@ -1,6 +1,6 @@
 # Product & Clinical Interface PRD + Competitive & Regulatory Memo
 
-> **Why this memo exists:** Beyond GTM outreach, the Marbles Health Founder’s Office Intern JD asks to *"translate real world feedback into product requirements and UX improvements"* and *"research competitors, regulatory pathways, and new clinical applications."* This 2-part memo pairs directly with **Experiment 2** and **Delhi-NCR Territory Expansion**.
+> **Executive Summary:** Product retention specifications and Delhi-NCR competitive positioning paired directly with **Experiment 2** and regional territory expansion.
 
 ---
 
