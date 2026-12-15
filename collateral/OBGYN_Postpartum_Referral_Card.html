@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OB-GYN &amp; Geriatric Co-Referral Card — EASE 2.0 (Experiment 3)</title>
+  <style>
+    @page { size: A4; margin: 14mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 20px;
+      line-height: 1.5;
+    }
+    .card-page {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 32px 36px;
+      border-radius: 12px;
+      border-top: 8px solid #0d9488;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
+    }
+    .toolbar { max-width: 780px; margin: 0 auto 12px; display: flex; justify-content: flex-end; }
+    .btn { background: #0f2942; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    .pill { display: inline-block; background: #ccfbf1; color: #115e59; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; }
+    h1 { font-size: 24px; color: #0f2942; margin: 10px 0 6px; }
+    .lead { font-size: 14px; color: #475569; margin-bottom: 20px; }
+    .highlight {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .highlight strong { font-size: 28px; color: #0d9488; display: block; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+    .panel { border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 16px; font-size: 13px; }
+    .panel h3 { font-size: 14px; color: #0f2942; margin-bottom: 8px; }
+    .panel ul { padding-left: 16px; }
+    .panel li { margin-bottom: 6px; }
+    .referral-box {
+      border: 2px dashed #0d9488;
+      border-radius: 10px;
+      padding: 16px 20px;
+      background: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .qr-placeholder {
+      width: 90px;
+      height: 90px;
+      border: 2px solid #0f2942;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #0f2942;
+      flex-shrink: 0;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .card-page { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="btn" onclick="window.print()">Print / Save Referral Card PDF</button>
+  </div>
+  <div class="card-page">
+    <span class="pill">Drug-Free Maternal &amp; Senior Mental Health Pathway</span>
+    <h1>Drug-Free Postpartum &amp; Pregnancy Anxiety Care</h1>
+    <p class="lead">A zero-medication referral bridge from <strong>OB-GYN &amp; Geriatric Clinics</strong> to Marbles-partnered Psychiatrists using <strong>EASE 2.0</strong> (CDSCO-approved portable neuromodulation).</p>
+
+    <div class="highlight">
+      <div>
+        <strong>75% Remission</strong>
+        <span style="font-size:13px; color:#1e293b;">Observed in Marbles Health postpartum clinical data without SSRI/benzo exposure</span>
+      </div>
+      <div style="text-align:right; font-size:12px; color:#0f2942; font-weight:700;">
+        CDSCO Approved<br />20-Min At-Home Sessions
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <h3>Ideal Patients to Refer</h3>
+        <ul>
+          <li><strong>Early Pregnancy / Perinatal Anxiety:</strong> Patients avoiding SSRIs during 1st/2nd trimester or lactation.</li>
+          <li><strong>Postpartum Depression:</strong> New mothers needing flexible 20-min at-home care instead of clinic visits.</li>
+          <li><strong>Geriatric Insomnia &amp; Mood:</strong> Seniors unable to tolerate sedatives or polypharmacy.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Why Partner Clinics Trust EASE 2.0</h3>
+        <ul>
+          <li><strong>Zero Systemic Drug Load:</strong> Gentle 1–2 mA prefrontal tDCS + cognitive training.</li>
+          <li><strong>Psychiatrist Co-Management:</strong> Pre/post 4-channel EEG tracked by a certified partner psychiatrist.</li>
+          <li><strong>Zero Setup Burden:</strong> Your clinic simply shares this referral card; Marbles coordinates onboarding.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="referral-box">
+      <div>
+        <strong style="color:#0f2942; font-size:15px;">Direct Referral Desk — Gurgaon &amp; South Delhi</strong>
+        <p style="font-size:12.5px; color:#475569; margin-top:4px;">
+          <strong>Partnered Psychiatrist Slot:</strong> [Insert Assigned NCR Partner Psychiatrist Name &amp; Clinic]<br />
+          <strong>WhatsApp Patient Intake Concierge:</strong> [Insert Clinic-Tracked Referral Link / Code: <code>OBG-GGN-01</code>]
+        </p>
+      </div>
+      <div class="qr-placeholder">
+        CLINIC QR<br />TRACKING<br />CODE
+      </div>
+    </div>
+  </div>
+</body>
+</html>
