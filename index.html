@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EASE 2.0 Delhi-NCR GTM Command Center | Marbles Health</title>
+  <style>
+    :root {
+      --navy: #0f2942;
+      --navy-light: #1e3a5f;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --t1-bg: #fee2e2;
+      --t1-tx: #991b1b;
+      --t2-bg: #fef3c7;
+      --t2-tx: #92400e;
+      --t3-bg: #dcfce7;
+      --t3-tx: #166534;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, #163b5c 100%);
+      color: #fff;
+      padding: 18px 28px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(15, 41, 66, 0.15);
+    }
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .badge {
+      background: var(--teal);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .brand h1 { font-size: 18px; font-weight: 700; }
+    .brand p { font-size: 12px; color: #cbd5e1; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-primary:hover { background: #0f766e; }
+    .btn-outline { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.25); }
+    .btn-outline:hover { background: rgba(255,255,255,0.2); }
+    .btn-soft { background: #f1f5f9; color: var(--navy); border-color: var(--border); }
+    .btn-soft:hover { background: #e2e8f0; }
+
+    .container { max-width: 1320px; margin: 22px auto 60px; padding: 0 24px; }
+
+    /* KPI Bar */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 4px; }
+    .kpi-sub { font-size: 12px; color: var(--teal); margin-top: 2px; font-weight: 500; }
+
+    /* Nav Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Filters & Table */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .card h2 { font-size: 16px; color: var(--navy); margin-bottom: 6px; }
+    .card-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .input, select {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      background: #fff;
+      color: var(--text);
+    }
+    .input { min-width: 240px; flex: 1; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .pill.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      background: #f1f5f9;
+      color: var(--navy);
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tr:hover td { background: #f8fafc; }
+    .tier-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .t1 { background: var(--t1-bg); color: var(--t1-tx); }
+    .t2 { background: var(--t2-bg); color: var(--t2-tx); }
+    .t3 { background: var(--t3-bg); color: var(--t3-tx); }
+    .stage-select { padding: 5px 8px; font-size: 12px; border-radius: 6px; border: 1px solid #cbd5e1; font-weight: 600; }
+    .link-a { color: #2563eb; text-decoration: none; font-weight: 600; }
+    .link-a:hover { text-decoration: underline; }
+
+    /* Grid layouts */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+
+    /* Outreach Studio */
+    .msg-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 14px;
+      color: #14532d;
+      margin: 10px 0;
+      white-space: pre-wrap;
+    }
+    .word-badge {
+      display: inline-block;
+      background: var(--teal-soft);
+      color: #115e59;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .timer-display {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+    .script-step {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      transition: all 0.2s;
+    }
+    .script-step.active-step {
+      border-color: var(--teal);
+      background: #f0fdfa;
+      box-shadow: 0 0 0 2px rgba(13,148,136,0.15);
+    }
+
+    /* Sliders & Experiments */
+    .slider-row { margin-bottom: 14px; }
+    .slider-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    input[type="range"] { width: 100%; accent-color: var(--teal); }
+    .decision-pill {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+    .scale-yes { background: #dcfce7; color: #166534; }
+    .scale-no { background: #fef3c7; color: #92400e; }
+
+    /* EEG Mockup */
+    .eeg-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .bar-track { background: rgba(255,255,255,0.12); height: 10px; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; border-radius: 999px; background: #2dd4bf; }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 640px;
+      width: 100%;
+      padding: 22px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+    .close-btn { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="badge">EASE 2.0 GTM</span>
+        <div>
+          <h1>Marbles Health — Delhi-NCR Expansion Command Center</h1>
+          <p>30 Verified Clinics (Gurgaon & South Delhi) • Outreach Studio • Growth Experiments • Unit Economics</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-outline" href="collateral/EASE_2_0_Doctor_Clinical_Brief.html" target="_blank">1-Page Clinical Brief</a>
+        <a class="btn btn-outline" href="collateral/OBGYN_Postpartum_Referral_Card.html" target="_blank">OB-GYN Referral Card</a>
+        <button class="btn btn-primary" onclick="resetDemoData()">Reset Funnel</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Live KPI Strip -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Clinics Mapped</div>
+        <div class="kpi-val" id="kpi-total">30</div>
+        <div class="kpi-sub">15 Gurgaon • 15 South Delhi</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Contacted / Engaged</div>
+        <div class="kpi-val" id="kpi-engaged">0</div>
+        <div class="kpi-sub" id="kpi-engaged-sub">Day-1 Ready Pipeline</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Demos Booked</div>
+        <div class="kpi-val" id="kpi-demos">0</div>
+        <div class="kpi-sub">Target: 25% reply → demo</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Pilots Live</div>
+        <div class="kpi-val" id="kpi-pilots">0</div>
+        <div class="kpi-sub">30-Day Target: 2–3 Clinics</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Monthly Sessions</div>
+        <div class="kpi-val" id="kpi-sessions">600–675</div>
+        <div class="kpi-sub" id="kpi-sessions-sub">Projected @ 2.25 clinics × 15 pts × 20</div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('crm', this)">1. Live 30-Clinic CRM</button>
+      <button class="tab-btn" onclick="switchTab('outreach', this)">2. Outreach Studio & 60s Call Timer</button>
+      <button class="tab-btn" onclick="switchTab('experiments', this)">3. Experiments & Unit Economics</button>
+      <button class="tab-btn" onclick="switchTab('prd', this)">4. Product PRD, Competitor Edge & Route</button>
+    </div>
+
+    <!-- TAB 1: CRM -->
+    <div id="tab-crm" class="tab-panel active">
+      <div class="card">
+        <h2>Delhi-NCR Clinic Database (NCR-01 to NCR-30)</h2>
+        <p class="card-sub">Update any clinic's <strong>Funnel Stage</strong> to test live KPI rollups (auto-saved in browser), or click <strong>Pitch</strong> to generate a clinic-specific WhatsApp sequence.</p>
+        <div class="filter-bar">
+          <input type="text" id="search-input" class="input" placeholder="Search doctor, clinic, area, or wedge..." oninput="renderTable()" />
+          <div class="pill-group" id="city-pills">
+            <button class="pill active" onclick="setFilter('city','All',this)">All Cities (30)</button>
+            <button class="pill" onclick="setFilter('city','Gurgaon',this)">Gurgaon (15)</button>
+            <button class="pill" onclick="setFilter('city','South Delhi',this)">South Delhi (15)</button>
+          </div>
+          <div class="pill-group" id="tier-pills">
+            <button class="pill active" onclick="setFilter('tier','All',this)">All Tiers</button>
+            <button class="pill" onclick="setFilter('tier','Tier 1',this)">Tier 1 (10)</button>
+            <button class="pill" onclick="setFilter('tier','Tier 2',this)">Tier 2 (12)</button>
+            <button class="pill" onclick="setFilter('tier','Tier 3',this)">Tier 3 (8)</button>
+          </div>
+          <select id="spec-filter" onchange="renderTable()">
+            <option value="All">All Specialties</option>
+            <option value="Psychiatry">Psychiatry (17)</option>
+            <option value="Women's Health / OB-GYNE">Women's Health / OB-GYNE (4)</option>
+            <option value="Geriatric Care">Geriatric Care (4)</option>
+            <option value="Neurology">Neurology (3)</option>
+            <option value="De-addiction / Rehab">De-addiction / Rehab (2)</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Doctor / Clinic Name</th>
+                <th>City</th>
+                <th>Specialty</th>
+                <th>Tier</th>
+                <th>Clinical Wedge</th>
+                <th>Channel</th>
+                <th>Vol</th>
+                <th>Funnel Stage</th>
+                <th>Source</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="crm-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: OUTREACH STUDIO -->
+    <div id="tab-outreach" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>3-Touch WhatsApp Sequence Generator (&lt;70 Words)</h2>
+          <p class="card-sub">Personalize and copy directly for any independent psychiatrist or clinic.</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+            <input id="wa-doc" class="input" style="min-width:140px;" value="Dr. Sharma" oninput="updateWA()" placeholder="Doctor Name" />
+            <input id="wa-area" class="input" style="min-width:140px;" value="DLF Phase 4" oninput="updateWA()" placeholder="Area" />
+            <input id="wa-wedge" class="input" style="min-width:160px;" value="OCD / Depression" oninput="updateWA()" placeholder="Clinical Specialty" />
+          </div>
+          <div class="pill-group" style="margin-bottom:10px;">
+            <button class="pill active" onclick="setTouch(1, this)">Touch 1 (Day 1)</button>
+            <button class="pill" onclick="setTouch(2, this)">Touch 2 (Day 3)</button>
+            <button class="pill" onclick="setTouch(3, this)">Touch 3 (Day 6)</button>
+          </div>
+          <div><span class="word-badge" id="wa-word-count">61 / 70 words</span></div>
+          <div class="msg-box" id="wa-preview"></div>
+          <button class="btn btn-primary" onclick="copyText('wa-preview', this)">Copy WhatsApp Message</button>
+        </div>
+
+        <div class="card">
+          <h2>60-Second Tele-Calling Pacing Timer</h2>
+          <p class="card-sub">Run live gatekeeper → doctor calls with timed beat highlights.</p>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+            <div class="timer-display" id="call-timer">00:60</div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-primary" id="timer-btn" onclick="toggleCallTimer()">Start 60s Call</button>
+              <button class="btn btn-soft" onclick="resetCallTimer()">Reset</button>
+            </div>
+          </div>
+          <div class="script-step" id="step-1">
+            <strong>0–15s • Gatekeeper (Receptionist)</strong>
+            <p style="font-size:13px; color:#334155; margin-top:4px;">"Hi, calling from Marbles Health in Gurgaon. We partner with psychiatrists across Delhi-NCR on a licensed non-invasive brain health device. Could you let me know the best 5-minute window to share a clinical brief with Dr. [Name], or should I send it on the clinic WhatsApp?"</p>
+          </div>
+          <div class="script-step" id="step-2">
+            <strong>15–45s • Doctor Hook (30 sec)</strong>
+            <p style="font-size:13px; color:#334155; margin-top:4px;">"Dr. [Name], I know you have patients waiting—I’ll take 30 seconds. We’re Marbles Health; our portable tDCS + EEG device EASE 2.0 has completed 26,000+ sessions across 100+ doctors, showing 63.8% symptom reduction in depression and strong results in drug-sensitive cases like pregnancy and elderly patients. We’re expanding clinician-supervised at-home care in [Gurgaon/South Delhi]."</p>
+          </div>
+          <div class="script-step" id="step-3">
+            <strong>45–60s • The Ask (15 sec)</strong>
+            <p style="font-size:13px; color:#334155; margin-top:4px;">"Can I send our 1-page clinical summary on WhatsApp and stop by for a quick 10-minute demo between your OPD slots next Tuesday?"</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Objection-Handling Matrix</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Doctor Objection</th>
+                <th>Real Root Concern</th>
+                <th>Crisp Response</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>"My patients are already on SSRIs."</strong></td>
+                <td>Sees EASE as a replacement, not an adjunct</td>
+                <td>Position <strong>Drug–Device Synergy</strong>: EASE 2.0 works alongside meds for treatment-resistant cases—and gives a safe option for drug-averse, pregnant, or geriatric patients.</td>
+              </tr>
+              <tr>
+                <td><strong>"20 sessions is too much friction for patients."</strong></td>
+                <td>Worried about clinic visits &amp; drop-off</td>
+                <td>Highlight <strong>Clinician-Supervised At-Home Care</strong>: patients do 20-min sessions at home while the doctor tracks adherence and pre/post EEG reports on the dashboard.</td>
+              </tr>
+              <tr>
+                <td><strong>"Is this actually clinically backed?"</strong></td>
+                <td>Skeptical of consumer wellness gadgets</td>
+                <td>Lead with hard proof: <strong>CDSCO-approved</strong>, <strong>26,000+ sessions</strong>, <strong>AIIMS Delhi RCT</strong> (post-stroke recovery), and peer-reviewed case studies.</td>
+              </tr>
+              <tr>
+                <td><strong>"Send me a brochure / I'm busy."</strong></td>
+                <td>Polite brush-off</td>
+                <td>Don't dump a 20-page PDF. Send the <strong>1-page clinical brief</strong> tailored to their specialty and lock a specific <strong>2-day follow-up window</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: EXPERIMENTS & UNIT ECONOMICS -->
+    <div id="tab-experiments" class="tab-panel">
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge" style="margin-bottom:8px;">Experiment 1 • Acquisition</span>
+          <h2>"Niche Wedge" WhatsApp A/B Test</h2>
+          <p class="card-sub"><strong>Hypothesis:</strong> Specific clinical wedges (pregnancy anxiety / severe OCD) yield 2× higher replies than generic neuromodulation pitches.</p>
+          <p style="font-size:12px; margin-bottom:10px;"><strong>Execution:</strong> 40 psychiatrists (20 Generic vs. 20 Niche Case Study) over 7 days.<br><strong>Rule:</strong> Scale if Group B ≥ 1.5× Group A; pivot to drop-ins if both &lt;10%.</p>
+          <div class="slider-row">
+            <div class="slider-head"><span>Group A Replies (out of 20)</span><span id="e1-a-lbl">2 (10%)</span></div>
+            <input type="range" min="0" max="10" value="2" id="e1-a" oninput="calcExp()" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Group B Replies (out of 20)</span><span id="e1-b-lbl">5 (25%)</span></div>
+            <input type="range" min="0" max="15" value="5" id="e1-b" oninput="calcExp()" />
+          </div>
+          <div id="e1-decision" class="decision-pill scale-yes"></div>
+        </div>
+
+        <div class="card">
+          <span class="badge" style="margin-bottom:8px;">Experiment 2 • Retention</span>
+          <h2>"Session 5–12" Adherence Loop</h2>
+          <p class="card-sub"><strong>Hypothesis:</strong> Day 3/7/12 WhatsApp nudges + Day-10 EEG progress snapshot lift 20-session completion by 15–20%.</p>
+          <p style="font-size:12px; margin-bottom:10px;"><strong>Execution:</strong> 30 new at-home patients (15 Control vs. 15 Nudge+EEG).<br><strong>Rule:</strong> Scale metro-wide if ≥15/20 session completion rises ≥12 pts.</p>
+          <div class="slider-row">
+            <div class="slider-head"><span>Control Completed (out of 15)</span><span id="e2-c-lbl">8 (53%)</span></div>
+            <input type="range" min="1" max="15" value="8" id="e2-c" oninput="calcExp()" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Variant Completed (out of 15)</span><span id="e2-v-lbl">11 (73%)</span></div>
+            <input type="range" min="1" max="15" value="11" id="e2-v" oninput="calcExp()" />
+          </div>
+          <div id="e2-decision" class="decision-pill scale-yes"></div>
+        </div>
+
+        <div class="card">
+          <span class="badge" style="margin-bottom:8px;">Experiment 3 • New Channel</span>
+          <h2>OB-GYN &amp; Geriatric Co-Referral</h2>
+          <p class="card-sub"><strong>Hypothesis:</strong> OB-GYNs (75% postpartum remission in Marbles data) convert faster as non-drug referral partners than pharma-crowded psychiatrists.</p>
+          <p style="font-size:12px; margin-bottom:10px;"><strong>Execution:</strong> 15 Gurgaon OB-GYN clinics get 1-page referral cards.<br><strong>Rule:</strong> Build Tier-1 OB-GYN playbook if ≥3 clinics drive ≥10 leads in 30d.</p>
+          <div class="slider-row">
+            <div class="slider-head"><span>Clinics Displaying Cards</span><span id="e3-c-lbl">4 / 15</span></div>
+            <input type="range" min="0" max="15" value="4" id="e3-c" oninput="calcExp()" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Qualified Patient Inquiries (30d)</span><span id="e3-l-lbl">12 leads</span></div>
+            <input type="range" min="0" max="30" value="12" id="e3-l" oninput="calcExp()" />
+          </div>
+          <div id="e3-decision" class="decision-pill scale-yes"></div>
+        </div>
+      </div>
+
+      <!-- Pricing & Unit Economics Calculator -->
+      <div class="card">
+        <h2>Pricing &amp; Unit Economics Sensitivity Simulator (Illustrative Model)</h2>
+        <p class="card-sub">Demonstrates how increasing pilot clinics and fixing Session 5–12 adherence compounds monthly treatment volume — while undercutting Delhi-NCR in-clinic rTMS (₹1,500–₹5,000/session).</p>
+        <div class="grid-2">
+          <div>
+            <div class="slider-row">
+              <div class="slider-head"><span>Onboarded Delhi-NCR Clinics</span><span id="ue-clinics-lbl">3 clinics</span></div>
+              <input type="range" min="1" max="15" value="3" id="ue-clinics" oninput="calcUE()" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>New At-Home Patients / Clinic / Month</span><span id="ue-pts-lbl">15 patients</span></div>
+              <input type="range" min="5" max="30" value="15" id="ue-pts" oninput="calcUE()" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>Avg. Session Completion Rate (vs 20-session protocol)</span><span id="ue-adh-lbl">75% (15.0 sessions)</span></div>
+              <input type="range" min="40" max="95" value="75" id="ue-adh" oninput="calcUE()" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>Illustrative Patient Fee / Session (vs ₹2,500 rTMS avg)</span><span id="ue-fee-lbl">₹600</span></div>
+              <input type="range" min="300" max="1500" step="50" value="600" id="ue-fee" oninput="calcUE()" />
+            </div>
+          </div>
+          <div style="background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:18px;">
+            <div style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase;">Live 30-Day Territory Economics</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;">
+              <div>
+                <div style="font-size:12px; color:var(--muted);">Effective Monthly Sessions</div>
+                <div style="font-size:24px; font-weight:800; color:var(--navy);" id="ue-sessions">675</div>
+              </div>
+              <div>
+                <div style="font-size:12px; color:var(--muted);">Gross Session Volume (₹)</div>
+                <div style="font-size:24px; font-weight:800; color:var(--teal);" id="ue-rev">₹4,05,000</div>
+              </div>
+              <div>
+                <div style="font-size:12px; color:var(--muted);">20-Session Course Cost</div>
+                <div style="font-size:20px; font-weight:700; color:var(--navy);" id="ue-course">₹12,000</div>
+              </div>
+              <div>
+                <div style="font-size:12px; color:var(--muted);">Patient Savings vs rTMS (₹50k avg)</div>
+                <div style="font-size:20px; font-weight:700; color:#166534;" id="ue-save">76% lower</div>
+              </div>
+            </div>
+            <p style="font-size:12px; color:var(--muted); margin-top:14px;">*Assumes standard 20-session protocol; raising adherence from 55% to 75% adds +4 sessions/patient without acquiring a single new clinic.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: PRODUCT PRD, COMPETITOR EDGE & ROUTE -->
+    <div id="tab-prd" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Product Interface Spec: Day-10 EEG Progress Snapshot</h2>
+          <p class="card-sub">Built for Experiment 2 to eliminate Session 5–12 drop-offs by showing patients objective neural progress before full symptom relief hits.</p>
+          <div class="eeg-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:12px; color:#5eead4; font-weight:700;">MARBLES PATIENT PROGRESS • SESSION 10 / 20</span>
+              <span style="font-size:11px; background:#0f766e; padding:2px 8px; border-radius:999px;">On Track</span>
+            </div>
+            <div style="margin-top:14px;">
+              <div style="display:flex; justify-content:space-between; font-size:13px;"><span>Frontal Alpha Asymmetry Shift (4-Ch EEG)</span><span style="color:#5eead4; font-weight:700;">+18% Balance</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:72%;"></div></div>
+            </div>
+            <div style="margin-top:12px;">
+              <div style="display:flex; justify-content:space-between; font-size:13px;"><span>Protocol Streak &amp; CET Engagement</span><span style="color:#5eead4; font-weight:700;">10 / 12 Days</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:83%;"></div></div>
+            </div>
+            <p style="font-size:12px; color:#cbd5e1; margin-top:14px;"><strong>Clinician Note (Auto-Triggered Day 10):</strong> "Neuroplasticity builds cumulatively between Sessions 8–16. Your pre/post frontal EEG shows early stabilization—keep your 20-min streak going."</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Competitive &amp; Regulatory Positioning Matrix</h2>
+          <p class="card-sub">Why EASE 2.0 wins Gurgaon &amp; South Delhi clinics against incumbent options.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th>EASE 2.0 (Marbles)</th>
+                  <th>In-Clinic rTMS</th>
+                  <th>SSRIs / Benzos</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Regulatory</strong></td>
+                  <td>CDSCO-approved + ISO 13485/14971</td>
+                  <td>Medical device (clinic-only)</td>
+                  <td>Prescription pharma</td>
+                </tr>
+                <tr>
+                  <td><strong>Delivery</strong></td>
+                  <td>Clinician-supervised at-home (20m)</td>
+                  <td>Daily clinic commute (4–6 wks)</td>
+                  <td>Daily pill; systemic side effects</td>
+                </tr>
+                <tr>
+                  <td><strong>Objective Data</strong></td>
+                  <td>4-channel frontal EEG + CET app</td>
+                  <td>No continuous at-home EEG</td>
+                  <td>Subjective symptom check-ins</td>
+                </tr>
+                <tr>
+                  <td><strong>Niche Fit</strong></td>
+                  <td>Pregnancy, geriatric, OCD adjunct</td>
+                  <td>₹30k–₹1.5L/course cost barrier</td>
+                  <td>Contraindicated / poorly tolerated</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>30-Day Field Execution Route (Anchored from Udyog Vihar HQ, Gurgaon)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sprint Window</th>
+                <th>Micro-Cluster Route</th>
+                <th>Target Clinics</th>
+                <th>Core Deliverable</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Week 1 (Days 1–7)</strong></td>
+                <td>Gurgaon Core (DLF Phase I, Sec 28, Sushant Lok, Sec 44/45/47)</td>
+                <td>NCR-01–03, NCR-11–16</td>
+                <td>Launch WhatsApp Exp 1 (40-doctor split); Drop-in at Sukoon &amp; Athena</td>
+              </tr>
+              <tr>
+                <td><strong>Week 2 (Days 8–14)</strong></td>
+                <td>South Delhi A (Saket, Hauz Khas, Green Park, Panchsheel)</td>
+                <td>NCR-06, 17, 20, 21, 28–30</td>
+                <td>Tue/Thu South Delhi 10-min live demo loop + 1st Pilot Live</td>
+              </tr>
+              <tr>
+                <td><strong>Week 3 (Days 15–21)</strong></td>
+                <td>South Delhi B (GK I/II, Lajpat Nagar, Nehru Nagar) + Gurgaon Sec 51/56</td>
+                <td>NCR-04, 05, 07–10, 18, 19, 22</td>
+                <td>2–3 Pilots Live; Place 15 OB-GYN Referral Cards; Launch Exp 2 nudges</td>
+              </tr>
+              <tr>
+                <td><strong>Week 4 (Days 22–30)</strong></td>
+                <td>Full Delhi-NCR Optimization &amp; Founder Readout</td>
+                <td>NCR-23–27 + Active Pilots</td>
+                <td>Session 10 EEG review; Scale/Kill readout for Ramya &amp; Lakshay</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Personalized WhatsApp Modal -->
+  <div class="modal-backdrop" id="wa-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="m-title" style="font-size:17px; color:var(--navy);">Personalized Outreach</h2>
+          <p id="m-sub" style="font-size:12px; color:var(--muted);"></p>
+        </div>
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+      </div>
+      <div style="margin-bottom:10px;"><span class="word-badge" id="m-wc"></span></div>
+      <div class="msg-box" id="m-body"></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn btn-soft" onclick="closeModal()">Close</button>
+        <button class="btn btn-primary" onclick="copyText('m-body', this)">Copy Touch 1</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CLINICS = [
+      { id:"NCR-01", name:"Fortis Memorial Research Institute (FMRI) — Dept. of Mental Health (Sec 44)", city:"Gurgaon", spec:"Psychiatry", tier:"Tier 1", wedge:"Treatment-Resistant Depression & Severe OCD", channel:"LinkedIn + Email", vol:"High: 150+", url:"https://www.fortishealthcare.com/india/fortis-memorial-research-institute-in-gurgaon" },
+      { id:"NCR-02", name:"Medanta – The Medicity — Dept. of Psychiatry & Sleep Sciences (Sec 38)", city:"Gurgaon", spec:"Psychiatry", tier:"Tier 1", wedge:"Drug–Device Synergy (SSRI Adjunct & Sleep)", channel:"LinkedIn + Email", vol:"High: 150+", url:"https://www.medanta.org/hospitals-near-me/gurugram-hospital" },
+      { id:"NCR-03", name:"Artemis Hospital — Mental Health & Behavioral Sciences (Sec 51)", city:"Gurgaon", spec:"Psychiatry", tier:"Tier 1", wedge:"Severe Anxiety & Mood Disorders", channel:"LinkedIn + Email", vol:"High: 150+", url:"https://www.google.com/maps/search/?api=1&query=Artemis+Hospital+Sector+51+Gurgaon" },
+      { id:"NCR-04", name:"Sukoon Health — Psychiatric & De-addiction Hospital (Sec 56)", city:"Gurgaon", spec:"Psychiatry", tier:"Tier 1", wedge:"Clinician-Supervised At-Home Step-Down Care", channel:"In-Person Drop-in", vol:"High: 150+", url:"https://www.sukoonhealth.com/" },
+      { id:"NCR-05", name:"HCAH Neuro Rehab Center (Sec 51)", city:"Gurgaon", spec:"Neurology", tier:"Tier 1", wedge:"Post-Stroke Cognitive & Motor Rehab (AIIMS RCT)", channel:"LinkedIn + Email", vol:"High: 150+", url:"https://www.hcah.in/" },
+      { id:"NCR-06", name:"Max Super Speciality Hospital — Behavioral Sciences (Saket)", city:"South Delhi", spec:"Psychiatry", tier:"Tier 1", wedge:"Geriatric Psychiatry & Complex Mood Disorders", channel:"LinkedIn + Email", vol:"High: 150+", url:"https://www.maxhealthcare.in/hospital-network/max-super-speciality-hospital-saket" },
+      { id:"NCR-07", name:"MindfulTMS Neurocare (Greater Kailash Part I)", city:"South Delhi", spec:"Psychiatry", tier:"Tier 1", wedge:"At-Home tDCS Maintenance Post-rTMS", channel:"In-Person Drop-in", vol:"High: 150+", url:"https://www.mindfultms.in/" },
+      { id:"NCR-08", name:"VIMHANS — Vidyasagar Inst. of Mental Health & Neuro Sciences (Nehru Nagar)", city:"South Delhi", spec:"Neurology", tier:"Tier 1", wedge:"Post-Stroke & Neuro-Psychiatric Rehab", channel:"LinkedIn + Email", vol:"High: 150+", url:"https://www.vimhans.com/" },
+      { id:"NCR-09", name:"IBS Hospital — Institute of Brain & Spine (Lajpat Nagar III)", city:"South Delhi", spec:"Neurology", tier:"Tier 1", wedge:"Non-Invasive Post-Stroke & Neuro Recovery", channel:"LinkedIn + Email", vol:"High: 150+", url:"https://www.ibshospitals.com/" },
+      { id:"NCR-10", name:"Indraprastha Apollo Hospitals — Dept. of Psychiatry (Sarita Vihar)", city:"South Delhi", spec:"Psychiatry", tier:"Tier 1", wedge:"Treatment-Resistant Depression & Severe OCD", channel:"LinkedIn + Email", vol:"High: 150+", url:"https://www.apollohospitals.com/delhi/" },
+      { id:"NCR-11", name:"Aumya Mental Health — Dr. Shambhavi Jaiman (DLF Phase I)", city:"Gurgaon", spec:"Psychiatry", tier:"Tier 2", wedge:"Drug-Free Anxiety & Mood Care", channel:"WhatsApp + Call", vol:"Med: 60–150", url:"https://www.google.com/maps/search/?api=1&query=Aumya+Mental+Health+Dr+Shambhavi+Jaiman+DLF+Phase+1+Gurgaon" },
+      { id:"NCR-12", name:"Amaha Mental Health Centre — Dr. Shivam Gupta (Sec 28 / DLF)", city:"Gurgaon", spec:"Psychiatry", tier:"Tier 2", wedge:"At-Home tDCS + Pre/Post EEG Tracking", channel:"WhatsApp + Call", vol:"Med: 60–150", url:"https://www.google.com/maps/search/?api=1&query=Amaha+Mental+Health+Centre+Sector+28+Gurgaon" },
+      { id:"NCR-13", name:"Mansthali / Dr. Jyoti Kapoor Clinic (Sec 45)", city:"Gurgaon", spec:"Psychiatry", tier:"Tier 2", wedge:"Postpartum & Perinatal Depression", channel:"WhatsApp + Call", vol:"Med: 60–150", url:"https://www.google.com/maps/search/?api=1&query=Dr+Jyoti+Kapoor+Mansthali+Sector+45+Gurgaon" },
+      { id:"NCR-14", name:"ARS Holistic Wellness — Dr. Ragashree M.R. (Sushant Lok I)", city:"Gurgaon", spec:"Psychiatry", tier:"Tier 2", wedge:"Severe OCD & Geriatric Care", channel:"WhatsApp + Call", vol:"Med: 60–150", url:"https://www.google.com/maps/search/?api=1&query=ARS+Holistic+Wellness+Sushant+Lok+1+Gurgaon" },
+      { id:"NCR-15", name:"Mind Does Not Matter — Dr. Vikas Khanna (Sushant Lok I)", city:"Gurgaon", spec:"Psychiatry", tier:"Tier 2", wedge:"SSRI-Adjunct Depression Care", channel:"WhatsApp + Call", vol:"Med: 60–150", url:"https://www.google.com/maps/search/?api=1&query=Dr+Vikas+Khanna+Mind+Does+Not+Matter+Sushant+Lok+1+Gurgaon" },
+      { id:"NCR-16", name:"Athena Behavioral Health (Sec 47)", city:"Gurgaon", spec:"De-addiction / Rehab", tier:"Tier 2", wedge:"Addiction Craving & Relapse Prevention", channel:"In-Person Drop-in", vol:"Med: 60–150", url:"https://www.athenabhs.com/" },
+      { id:"NCR-17", name:"Mindful Centre for Mental Health — Dr. Priyanka Gautam (Saket)", city:"South Delhi", spec:"Psychiatry", tier:"Tier 2", wedge:"Depression & De-addiction Adjunct", channel:"WhatsApp + Call", vol:"Med: 60–150", url:"https://www.google.com/maps/search/?api=1&query=Mindful+Centre+for+Mental+Health+Dr+Priyanka+Gautam+Saket+Delhi" },
+      { id:"NCR-18", name:"Emoneeds Mental Health Clinic — Dr. Aanchal Miglani (GK I)", city:"South Delhi", spec:"Psychiatry", tier:"Tier 2", wedge:"At-Home Anxiety & Stress Protocol", channel:"WhatsApp + Call", vol:"Med: 60–150", url:"https://www.google.com/maps/search/?api=1&query=Emoneeds+Greater+Kailash+1+New+Delhi" },
+      { id:"NCR-19", name:"Physicians Oasis Health — Dr. Vikrant Mittal (GK II)", city:"South Delhi", spec:"Psychiatry", tier:"Tier 2", wedge:"Geriatric Psychiatry & Deep TMS Step-Down", channel:"WhatsApp + Call", vol:"Med: 60–150", url:"https://www.google.com/maps/search/?api=1&query=Physicians+Oasis+Health+Dr+Vikrant+Mittal+Greater+Kailash+2+Delhi" },
+      { id:"NCR-20", name:"Tulasi Psychiatrist Clinic — Dr. Gorav Gupta (Hauz Khas)", city:"South Delhi", spec:"De-addiction / Rehab", tier:"Tier 2", wedge:"Alcohol & Substance Craving Reduction", channel:"WhatsApp + Call", vol:"Med: 60–150", url:"https://www.tulasihealthcare.com/" },
+      { id:"NCR-21", name:"Rejuvenate Mind Neuro-Psychiatry — Dr. Pankaj Kumar Verma (Green Park)", city:"South Delhi", spec:"Psychiatry", tier:"Tier 2", wedge:"Severe OCD & Neuro-Psychiatric Care", channel:"WhatsApp + Call", vol:"Med: 60–150", url:"https://www.google.com/maps/search/?api=1&query=Rejuvenate+Mind+Dr+Pankaj+Kumar+Verma+Green+Park+Delhi" },
+      { id:"NCR-22", name:"Centre for Behavioural Sciences (CBS) — Dr. Kushal Jain (Lajpat Nagar IV)", city:"South Delhi", spec:"Psychiatry", tier:"Tier 2", wedge:"OCD, Depression & Addiction Craving", channel:"WhatsApp + Call", vol:"Med: 60–150", url:"https://www.google.com/maps/search/?api=1&query=Centre+for+Behavioural+Sciences+Dr+Kushal+Jain+Lajpat+Nagar+4+Delhi" },
+      { id:"NCR-23", name:"CK Birla Hospital — Women's Health & Dr. Astha Dayal (DLF I / Sec 51)", city:"Gurgaon", spec:"Women's Health / OB-GYNE", tier:"Tier 3", wedge:"Drug-free Pregnancy & Postpartum Anxiety", channel:"In-Person Drop-in", vol:"Med: 60–150", url:"https://www.ckbhospital.com/" },
+      { id:"NCR-24", name:"Nestlings Gynaecology & Fertility — Dr. Manju Dagar (Sec 31 / 55)", city:"Gurgaon", spec:"Women's Health / OB-GYNE", tier:"Tier 3", wedge:"Drug-free Early Pregnancy Anxiety", channel:"WhatsApp + Call", vol:"Low: <60", url:"https://www.google.com/maps/search/?api=1&query=Nestlings+Gynaecology+Dr+Manju+Dagar+Sector+31+Gurgaon" },
+      { id:"NCR-25", name:"Samvedna Senior Care (Sushant Lok / Sec 57)", city:"Gurgaon", spec:"Geriatric Care", tier:"Tier 3", wedge:"Geriatric Insomnia & Cognitive Decline", channel:"LinkedIn + Email", vol:"Low: <60", url:"https://www.samvednacare.com/" },
+      { id:"NCR-26", name:"Epoch Elder Care (Sec 40 / DLF Phase)", city:"Gurgaon", spec:"Geriatric Care", tier:"Tier 3", wedge:"Drug-Free Geriatric Anxiety & Dementia Care", channel:"LinkedIn + Email", vol:"Low: <60", url:"https://www.epocheldercare.com/" },
+      { id:"NCR-27", name:"Cloudnine Hospital — Dr. Neha Khandelwal (Kailash Colony)", city:"South Delhi", spec:"Women's Health / OB-GYNE", tier:"Tier 3", wedge:"Drug-free Postpartum & Perinatal Care", channel:"WhatsApp + Call", vol:"Med: 60–150", url:"https://www.drnehakhandelwal.com/" },
+      { id:"NCR-28", name:"The Rosewalk Hospital & Risaa IVF — Dr. Rita Bakshi (Panchsheel Park)", city:"South Delhi", spec:"Women's Health / OB-GYNE", tier:"Tier 3", wedge:"Fertility & Pregnancy Stress (SSRI-Free)", channel:"In-Person Drop-in", vol:"Med: 60–150", url:"https://www.internationalfertilitycentre.com/" },
+      { id:"NCR-29", name:"Vardaan Senior Citizen Care (Malviya Nagar)", city:"South Delhi", spec:"Geriatric Care", tier:"Tier 3", wedge:"Geriatric Insomnia & Mild Cognitive Decline", channel:"LinkedIn + Email", vol:"Low: <60", url:"https://www.vardaanseniorliving.com/" },
+      { id:"NCR-30", name:"Kriti Elder Care (South Delhi)", city:"South Delhi", spec:"Geriatric Care", tier:"Tier 3", wedge:"Home-Based Geriatric Anxiety & Dementia Support", channel:"WhatsApp + Call", vol:"Low: <60", url:"https://www.kritieldercare.com/" }
+    ];
+
+    const STAGES = ["Not Contacted", "Message Sent", "Replied", "Demo Booked", "Pilot Live"];
+    let state = JSON.parse(localStorage.getItem("ease_crm_stages") || "{}");
+    let filters = { city: "All", tier: "All" };
+    let currentTouch = 1;
+    let timerInterval = null;
+    let secondsLeft = 60;
+
+    function switchTab(id, btn) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + id).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function setFilter(key, val, btn) {
+      filters[key] = val;
+      btn.parentElement.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      renderTable();
+    }
+
+    function updateStage(id, val) {
+      state[id] = val;
+      localStorage.setItem("ease_crm_stages", JSON.stringify(state));
+      updateKPIs();
+    }
+
+    function resetDemoData() {
+      state = {};
+      localStorage.removeItem("ease_crm_stages");
+      renderTable();
+      updateKPIs();
+    }
+
+    function updateKPIs() {
+      let engaged = 0, demos = 0, pilots = 0;
+      CLINICS.forEach(c => {
+        const s = state[c.id] || "Not Contacted";
+        if (s !== "Not Contacted") engaged++;
+        if (s === "Demo Booked") demos++;
+        if (s === "Pilot Live") pilots++;
+      });
+      document.getElementById("kpi-engaged").textContent = engaged;
+      document.getElementById("kpi-engaged-sub").textContent = engaged === 0 ? "Day-1 Ready Pipeline" : `${Math.round((engaged/30)*100)}% of 30 clinics touched`;
+      document.getElementById("kpi-demos").textContent = demos;
+      document.getElementById("kpi-pilots").textContent = pilots;
+      if (pilots > 0) {
+        document.getElementById("kpi-sessions").textContent = (pilots * 15 * 20).toLocaleString("en-IN");
+        document.getElementById("kpi-sessions-sub").textContent = `Live: ${pilots} pilot(s) × 15 pts × 20 sessions`;
+      } else {
+        document.getElementById("kpi-sessions").textContent = "600–675";
+        document.getElementById("kpi-sessions-sub").textContent = "Projected @ 2.25 clinics × 15 pts × 20";
+      }
+    }
+
+    function renderTable() {
+      const q = document.getElementById("search-input").value.toLowerCase();
+      const specF = document.getElementById("spec-filter").value;
+      const tbody = document.getElementById("crm-tbody");
+      tbody.innerHTML = "";
+      CLINICS.filter(c => {
+        if (filters.city !== "All" && c.city !== filters.city) return false;
+        if (filters.tier !== "All" && c.tier !== filters.tier) return false;
+        if (specF !== "All" && c.spec !== specF) return false;
+        if (q && !(c.name + c.city + c.spec + c.wedge + c.id).toLowerCase().includes(q)) return false;
+        return true;
+      }).forEach(c => {
+        const stg = state[c.id] || "Not Contacted";
+        const tClass = c.tier === "Tier 1" ? "t1" : (c.tier === "Tier 2" ? "t2" : "t3");
+        const opts = STAGES.map(s => `<option value="${s}" ${s === stg ? "selected" : ""}>${s}</option>`).join("");
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${c.id}</strong></td>
+          <td>${c.name}</td>
+          <td>${c.city}</td>
+          <td>${c.spec}</td>
+          <td><span class="tier-badge ${tClass}">${c.tier}</span></td>
+          <td>${c.wedge}</td>
+          <td>${c.channel}</td>
+          <td>${c.vol}</td>
+          <td><select class="stage-select" onchange="updateStage('${c.id}', this.value)">${opts}</select></td>
+          <td><a class="link-a" href="${c.url}" target="_blank" rel="noopener">Open &nearr;</a></td>
+          <td><button class="btn btn-soft" style="padding:5px 10px; font-size:12px;" onclick="openModal('${c.id}')">Pitch</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function extractDocAndArea(clinic) {
+      const docMatch = clinic.name.match(/Dr\.\s+[A-Za-z.\s]+?(?=\s*\()/);
+      const areaMatch = clinic.name.match(/\(([^)]+)\)$/);
+      const doc = docMatch ? docMatch[0].trim() : "Doctor";
+      const area = areaMatch ? areaMatch[1].trim() : clinic.city;
+      return { doc, area };
+    }
+
+    function buildTouchMsg(touch, doc, area, wedge) {
+      if (touch === 1) {
+        return `Hi ${doc}, I’m reaching out from Marbles Health (Gurgaon). We’ve built EASE 2.0, India’s first clinically licensed portable tDCS + EEG system—now across 100+ psychiatrists and 26,000+ sessions. Saw your work in ${wedge} in ${area}. Would you be open to seeing a 1-page case study on how Dr. Vishal Chhabra used it for severe OCD?`;
+      }
+      if (touch === 2) {
+        return `Quick follow-up, ${doc}—sharing the short clinical snapshot on drug-free anxiety relief in early pregnancy and geriatric patients (where SSRIs/benzos are tough to tolerate). EASE 2.0 also lets you supervise 20-minute at-home sessions with pre/post frontal EEG tracking. Happy to drop by your clinic for a 10-min live demo this Thursday/Friday?`;
+      }
+      return `Hi ${doc}, don't want to crowd your inbox. If neuromodulation isn't a priority this quarter, totally understand—just reply "later" and I’ll check back in 3 months. Otherwise, happy to send a demo unit over whenever your team has 10 minutes.`;
+    }
+
+    function wordCount(str) {
+      return str.trim().split(/\s+/).filter(Boolean).length;
+    }
+
+    function openModal(id) {
+      const c = CLINICS.find(x => x.id === id);
+      const { doc, area } = extractDocAndArea(c);
+      const msg = buildTouchMsg(1, doc, area, c.wedge);
+      document.getElementById("m-title").textContent = `${c.id}: ${c.name}`;
+      document.getElementById("m-sub").textContent = `${c.city} • ${c.tier} • Wedge: ${c.wedge}`;
+      document.getElementById("m-body").textContent = msg;
+      document.getElementById("m-wc").textContent = `${wordCount(msg)} / 70 words (WhatsApp Touch 1)`;
+      document.getElementById("wa-modal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("wa-modal").classList.remove("open");
+    }
+
+    function setTouch(n, btn) {
+      currentTouch = n;
+      btn.parentElement.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      updateWA();
+    }
+
+    function updateWA() {
+      const doc = document.getElementById("wa-doc").value || "Dr. [Last Name]";
+      const area = document.getElementById("wa-area").value || "[Area]";
+      const wedge = document.getElementById("wa-wedge").value || "OCD / Depression";
+      const msg = buildTouchMsg(currentTouch, doc, area, wedge);
+      document.getElementById("wa-preview").textContent = msg;
+      document.getElementById("wa-word-count").textContent = `${wordCount(msg)} / 70 words`;
+    }
+
+    function copyText(elId, btn) {
+      const text = document.getElementById(elId).textContent;
+      navigator.clipboard.writeText(text);
+      const orig = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => btn.textContent = orig, 1400);
+    }
+
+    function toggleCallTimer() {
+      const btn = document.getElementById("timer-btn");
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = "Resume Call";
+        return;
+      }
+      btn.textContent = "Pause";
+      highlightCallStep();
+      timerInterval = setInterval(() => {
+        secondsLeft--;
+        if (secondsLeft <= 0) {
+          secondsLeft = 0;
+          clearInterval(timerInterval);
+          timerInterval = null;
+          btn.textContent = "Done";
+        }
+        document.getElementById("call-timer").textContent = "00:" + String(secondsLeft).padStart(2, "0");
+        highlightCallStep();
+      }, 1000);
+    }
+
+    function resetCallTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      secondsLeft = 60;
+      document.getElementById("call-timer").textContent = "00:60";
+      document.getElementById("timer-btn").textContent = "Start 60s Call";
+      document.querySelectorAll(".script-step").forEach(s => s.classList.remove("active-step"));
+    }
+
+    function highlightCallStep() {
+      const elapsed = 60 - secondsLeft;
+      document.querySelectorAll(".script-step").forEach(s => s.classList.remove("active-step"));
+      if (elapsed < 15) document.getElementById("step-1").classList.add("active-step");
+      else if (elapsed < 45) document.getElementById("step-2").classList.add("active-step");
+      else document.getElementById("step-3").classList.add("active-step");
+    }
+
+    function calcExp() {
+      const a = +document.getElementById("e1-a").value;
+      const b = +document.getElementById("e1-b").value;
+      const rA = (a / 20) * 100, rB = (b / 20) * 100;
+      const lift = a > 0 ? (b / a).toFixed(2) : "∞";
+      document.getElementById("e1-a-lbl").textContent = `${a} (${rA.toFixed(0)}%)`;
+      document.getElementById("e1-b-lbl").textContent = `${b} (${rB.toFixed(0)}%)`;
+      const d1 = document.getElementById("e1-decision");
+      if (rB >= 10 && (a === 0 || b / a >= 1.5)) {
+        d1.className = "decision-pill scale-yes";
+        d1.textContent = `SCALE (${lift}× lift): Lock Niche Wedge into NCR Playbook`;
+      } else {
+        d1.className = "decision-pill scale-no";
+        d1.textContent = `PIVOT (${lift}× lift): Switch to In-Person Drop-ins`;
+      }
+
+      const c = +document.getElementById("e2-c").value;
+      const v = +document.getElementById("e2-v").value;
+      const rc = Math.round((c / 15) * 100), rv = Math.round((v / 15) * 100);
+      const diff = rv - rc;
+      document.getElementById("e2-c-lbl").textContent = `${c} (${rc}%)`;
+      document.getElementById("e2-v-lbl").textContent = `${v} (${rv}%)`;
+      const d2 = document.getElementById("e2-decision");
+      if (diff >= 12) {
+        d2.className = "decision-pill scale-yes";
+        d2.textContent = `SCALE (+${diff}% pts): Roll Out Day 3/7/12 Nudges Metro-Wide`;
+      } else {
+        d2.className = "decision-pill scale-no";
+        d2.textContent = `DIAGNOSE (${diff >= 0 ? "+" : ""}${diff}% pts): Interview Drop-offs`;
+      }
+
+      const obC = +document.getElementById("e3-c").value;
+      const obL = +document.getElementById("e3-l").value;
+      document.getElementById("e3-c-lbl").textContent = `${obC} / 15`;
+      document.getElementById("e3-l-lbl").textContent = `${obL} leads`;
+      const d3 = document.getElementById("e3-decision");
+      if (obC >= 3 && obL >= 10) {
+        d3.className = "decision-pill scale-yes";
+        d3.textContent = `SCALE: Launch Tier-1 OB-GYN Referral Playbook`;
+      } else {
+        d3.className = "decision-pill scale-no";
+        d3.textContent = `ITERATE: Refine Referral Card & Partner Psychiatrist Link`;
+      }
+    }
+
+    function calcUE() {
+      const clinics = +document.getElementById("ue-clinics").value;
+      const pts = +document.getElementById("ue-pts").value;
+      const adh = +document.getElementById("ue-adh").value;
+      const fee = +document.getElementById("ue-fee").value;
+      const avgSess = (20 * (adh / 100));
+      const totalSess = Math.round(clinics * pts * avgSess);
+      const rev = totalSess * fee;
+      const course = 20 * fee;
+      const savings = Math.round((1 - (course / 50000)) * 100);
+
+      document.getElementById("ue-clinics-lbl").textContent = `${clinics} clinics`;
+      document.getElementById("ue-pts-lbl").textContent = `${pts} patients`;
+      document.getElementById("ue-adh-lbl").textContent = `${adh}% (${avgSess.toFixed(1)} sessions)`;
+      document.getElementById("ue-fee-lbl").textContent = `₹${fee.toLocaleString("en-IN")}`;
+      document.getElementById("ue-sessions").textContent = totalSess.toLocaleString("en-IN");
+      document.getElementById("ue-rev").textContent = "₹" + rev.toLocaleString("en-IN");
+      document.getElementById("ue-course").textContent = "₹" + course.toLocaleString("en-IN");
+      document.getElementById("ue-save").textContent = `${savings}% lower`;
+    }
+
+    // Init
+    renderTable();
+    updateKPIs();
+    updateWA();
+    calcExp();
+    calcUE();
+  </script>
+</body>
+</html>
