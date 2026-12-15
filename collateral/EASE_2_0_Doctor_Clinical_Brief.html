@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EASE 2.0 — 1-Page Clinical Brief for Psychiatrists &amp; Neurologists</title>
+  <style>
+    @page { size: A4; margin: 12mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: #0f172a;
+      background: #e2e8f0;
+      padding: 20px;
+      line-height: 1.45;
+    }
+    .page {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 30px 34px;
+      border-radius: 10px;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
+    }
+    .toolbar {
+      max-width: 820px;
+      margin: 0 auto 12px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    .btn {
+      background: #0d9488;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 3px solid #0f2942;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+    .hdr h1 { font-size: 22px; color: #0f2942; font-weight: 800; }
+    .hdr p { font-size: 12px; color: #0d9488; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    .reg-badge {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      color: #115e59;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 6px;
+      text-align: right;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stat {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .stat strong { display: block; font-size: 18px; color: #0f2942; }
+    .stat span { font-size: 11px; color: #475569; font-weight: 600; }
+    h2 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #0f2942;
+      border-left: 4px solid #0d9488;
+      padding-left: 8px;
+      margin: 16px 0 8px;
+    }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .box {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+    }
+    .box ul { padding-left: 16px; }
+    .box li { margin-bottom: 5px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
+    th, td { border: 1px solid #cbd5e1; padding: 7px 9px; text-align: left; }
+    th { background: #0f2942; color: #fff; font-weight: 600; }
+    .cta {
+      margin-top: 18px;
+      background: #0f2942;
+      color: #fff;
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .page { box-shadow: none; padding: 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="btn" onclick="window.print()">Print / Save 1-Page PDF</button>
+  </div>
+  <div class="page">
+    <div class="hdr">
+      <div>
+        <p>Marbles Health • Clinical Evidence Brief</p>
+        <h1>EASE 2.0: Portable tDCS + 4-Ch EEG Neuromodulation</h1>
+      </div>
+      <div class="reg-badge">
+        CDSCO Approved Medical Device<br />
+        ISO 13485 • ISO 14971 • IEC 60601
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong>100+ / 26k+</strong><span>Psychiatrists &amp; Sessions</span></div>
+      <div class="stat"><strong>63.8%</strong><span>Depression Symptom Reduction</span></div>
+      <div class="stat"><strong>75%</strong><span>Postpartum Remission (Marbles Data)</span></div>
+      <div class="stat"><strong>20 Mins</strong><span>Clinician-Supervised At-Home Session</span></div>
+    </div>
+
+    <h2>1. Technology Architecture (Built for Drug–Device Synergy)</h2>
+    <div class="cols">
+      <div class="box">
+        <strong>What EASE 2.0 Combines in One Headset</strong>
+        <ul style="margin-top:6px;">
+          <li><strong>Targeted tDCS (1–2 mA):</strong> Modulates prefrontal cortex excitability for mood, anxiety, OCD, and craving circuits.</li>
+          <li><strong>Real-Time 4-Channel Frontal EEG:</strong> Captures pre/during/post neural response for objective tracking.</li>
+          <li><strong>Cognitive Emotional Training (CET):</strong> Guided app tasks during stimulation to reinforce neuroplasticity.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <strong>Clinician-Supervised At-Home Workflow</strong>
+        <ul style="margin-top:6px;">
+          <li><strong>Step 1 (Clinic):</strong> Doctor prescribes protocol (e.g., 20 sessions) via Clinician Desktop Dashboard.</li>
+          <li><strong>Step 2 (Home):</strong> Patient completes 20-min guided sessions at home—zero daily commute drop-off.</li>
+          <li><strong>Step 3 (Review):</strong> Doctor monitors adherence logs &amp; pre/post EEG deltas remotely.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>2. Key Clinical Applications &amp; Evidence Snapshots</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Clinical Wedge</th>
+          <th>Why Clinicians Prescribe EASE 2.0</th>
+          <th>Evidence / Case Anchor</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Severe OCD &amp; TRD</strong></td>
+          <td>Non-invasive adjunct when SSRIs plateau or patients resist polypharmacy.</td>
+          <td>Clinical case series including Dr. Vishal Chhabra (severe OCD) &amp; 63.8% depression symptom reduction.</td>
+        </tr>
+        <tr>
+          <td><strong>Pregnancy &amp; Postpartum</strong></td>
+          <td>Drug-free anxiety &amp; mood relief when systemic SSRIs/benzos are avoided.</td>
+          <td>75% postpartum remission in Marbles Health clinical data.</td>
+        </tr>
+        <tr>
+          <td><strong>Geriatric Care &amp; Insomnia</strong></td>
+          <td>Safe non-pharmacological option for elderly patients intolerant to sedatives/SSRIs.</td>
+          <td>Pre/post frontal EEG tracking + low-intensity 1–2 mA tDCS safety profile.</td>
+        </tr>
+        <tr>
+          <td><strong>Post-Stroke &amp; Rehab</strong></td>
+          <td>Accelerates cognitive &amp; neuro-motor rehabilitation alongside physiotherapy.</td>
+          <td>AIIMS Delhi RCT validation (post-stroke recovery).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="cta">
+      <div>
+        <strong>Book a 10-Minute In-Clinic Demo (Gurgaon &amp; South Delhi)</strong><br />
+        <span>Experience the live headset, pre/post EEG dashboard, and pilot onboarding workflow.</span>
+      </div>
+      <div style="text-align:right; font-weight:700;">
+        Marbles Health • Udyog Vihar, Gurgaon<br />
+        hr@marbles.health
+      </div>
+    </div>
+  </div>
+</body>
+</html>
