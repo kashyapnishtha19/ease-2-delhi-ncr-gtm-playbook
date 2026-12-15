@@ -1,6 +1,6 @@
 # Project 1: EASE 2.0 Delhi-NCR GTM & Clinic Expansion Playbook
 
-> **Target Role:** Founder’s Office Intern (Execution & Experiments) — Marbles Health (Gurgaon)  
+> **Organization:** Marbles Health (Gurgaon)  
 > **Scope:** Ready-to-execute Go-To-Market operating kit for **Gurgaon & South Delhi**  
 > **Companion CRM Workbook:** `EASE_2_0_Delhi_NCR_CRM.xlsx` *(Import directly into Google Sheets — all `COUNTIF`, `COUNTIFS`, and funnel formulas are live)*
 
@@ -8,7 +8,7 @@
 
 ## Executive Summary
 
-Instead of a theoretical strategy deck, this operating kit contains the exact execution assets a Founder’s Office intern ships in Week 1–2 (plus bonus field collateral, product PRD, and competitive memo):
+This operating kit contains the core Delhi-NCR Go-To-Market execution assets, paired with field collateral, product adherence specs, and competitive positioning:
 1. **Live 30-Clinic Delhi-NCR CRM** (`EASE_2_0_Delhi_NCR_CRM.xlsx` — `Clinic_Database`, `Funnel_Summary`, `30_Day_Sprint_Plan`, and `Experiment_Tracker`)
 2. **Interactive GTM Command Center** (`index.html` — searchable CRM, 60s call timer, pricing/adherence unit economics simulator, and personalized WhatsApp generator)
 3. **Doctor Acquisition Outreach Kit + Printable Field Collateral** (3-Touch <70-word WhatsApp sequence, 60-second tele-calling script, objection matrix, 1-page Doctor Clinical Brief, and OB-GYN Referral Card)
@@ -56,7 +56,7 @@ Instead of a theoretical strategy deck, this operating kit contains the exact ex
 > **Touch 3 (Day 6 — Low-Friction Breakup | 43 words)**  
 > Hi Dr. [Last Name], don't want to crowd your inbox. If neuromodulation isn't a priority this quarter, totally understand—just reply "later" and I’ll check back in 3 months. Otherwise, happy to send a demo unit over whenever your team has 10 minutes.
 
-*(Note for Interview Prep: The JD PDF mentions 75+ hospitals/clinics and 15,000+ sessions, while updated Marbles Health clinical/growth numbers reference 100+ psychiatrists and 26,000+ sessions. Confirm the latest approved baseline metric with the founders on Day 1 before launching Touch 1.)*
+*(Baseline Note: Confirm latest approved deployment metric — 75+ clinics / 15,000+ sessions vs. 100+ psychiatrists / 26,000+ sessions — with the clinical team before launching Touch 1.)*
 
 ---
 
