@@ -1,6 +1,6 @@
 # EASE 2.0 Delhi-NCR GTM & Clinic Expansion Playbook (Marbles Health)
 
-> **Built for:** Founder’s Office Intern (Execution & Experiments) — Marbles Health (Gurgaon)  
+> **Organization:** Marbles Health (Gurgaon)  
 > **Scope:** Ready-to-execute Go-To-Market operating kit for **Gurgaon & South Delhi**
 
 ## What Is Inside
@@ -13,7 +13,6 @@
 | **1-Page Clinical Brief** | Print-ready A4 brief for psychiatrists & neurologists (CDSCO, tDCS + 4-ch EEG + CET, Dr. Vishal Chhabra OCD anchor, AIIMS RCT) | [collateral/EASE_2_0_Doctor_Clinical_Brief.html](collateral/EASE_2_0_Doctor_Clinical_Brief.html) |
 | **OB-GYN Co-Referral Card** | Print-ready Experiment 3 referral card for drug-free pregnancy & postpartum anxiety | [collateral/OBGYN_Postpartum_Referral_Card.html](collateral/OBGYN_Postpartum_Referral_Card.html) |
 | **Product PRD & Competitor Memo** | Session 5–12 adherence loop spec (Day 3/7/12 nudges + Day-10 EEG visual) + Delhi-NCR competitive landscape | [Product_Clinical_Teardown_and_Competitor_Memo.md](Product_Clinical_Teardown_and_Competitor_Memo.md) |
-| **Application & Interview Kit** | Cold email to `hr@marbles.health`, founder LinkedIn DM, resume bullets, and Q&A prep | [Application_Email_and_Resume_Bullets.md](Application_Email_and_Resume_Bullets.md) |
 
 ## Territory Coverage (`Clinic_Database`)
 - **30 Verified Clinics:** 15 Gurgaon + 15 South Delhi (`NCR-01` to `NCR-30`)
